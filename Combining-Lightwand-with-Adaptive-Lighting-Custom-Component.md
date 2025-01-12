@@ -1,9 +1,9 @@
-[Adaptive Lighting ](https://github.com/basnijholt/adaptive-lighting/tree/main) custom component to control brightness and color temp with support to set the 'max_brightness' and 'min_brightness' from automation, motion and modes.
+[Adaptive Lighting ](https://github.com/basnijholt/adaptive-lighting/tree/main) custom component to control brightness and color temp with support to set the maximum and  minimum brightness from automation, motion and modes.
 
-**Configure Adaptive Lighting**
-There is no need to configure Adaptive Lighting with 'detect_non_ha_changes' or 'take_over_control' when you set it up, if you only use Lightwand and Adaptive Lighting as automations for light. Lightwand will set manual control with the provided "Adaptive Lighting" switch that you'll need to define in your room with if a state or mode does not use Adaptive lighting.
+## Configure Adaptive Lighting
+There is no need to configure Adaptive Lighting with 'detect_non_ha_changes' or 'take_over_control' when you set it up, if you only use Lightwand and Adaptive Lighting as automations for light. Lightwand will set manual control with the provided Adaptive Lighting switch that you'll need to define in your room with if a state or mode does not use Adaptive lighting.
 
-**Defining Adaptive Lighting in configuration**
+## Defining Adaptive Lighting in configuration
 You can define adaptive lighting for each light in addition to room, if you want to use multiple Adaptive lighting settings in your room. Defining in both the switch defined in light will be used for that light, the switch defined in room will be used where no switch is defined in light.
 
 ```yaml
@@ -17,7 +17,7 @@ You can define adaptive lighting for each light in addition to room, if you want
       adaptive_sleep_mode: switch.adaptive_lighting_sleep_mode_yourName
 ```
 
-**Configuring maximum and minimum brightness**
+## Configuring maximum and minimum brightness
 
 As of version 1.3.7 the max and min is now 'max_brightness_pct' and 'min_brightness_pct' to better differentiate that they are in percent.
 
@@ -54,7 +54,7 @@ To use in mode configure with:
 ```
 
 
-**Brightness Configuration Considerations for Adaptive Lighting**
+### Brightness Configuration Considerations for Adaptive Lighting
 
 When using Adaptive Lighting in automations, modes or motion lights, Lightwand does not know what brightness values Adaptive Lighting will set. This can lead to unexpected behavior, such as the brightness turning down during motion.
 
@@ -64,8 +64,11 @@ To mitigate this issue, I have introduced a workaround in version 1.3.6. However
 * If no `max` value is configured for motion, the light will be set to the brightness specified in Adaptive Lighting.
 
 
-**Combining Modes and Motion Lights**
+## Combining Modes and Motion Lights
 Use the option 'noMotion: True' in mode configuration to block motion from setting motion setting when a mode is active.
+> [!IMPORTANT]
+> Define both `max_brightness_pct` and `min_brightness_pct` if you configure noMotion
+
 
 If not 'noMotion' is configured the following logic applies When switching between modes and motion lights:
 
