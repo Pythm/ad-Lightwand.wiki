@@ -75,8 +75,6 @@ If not 'noMotion' is configured the following logic applies When switching betwe
 > [!IMPORTANT]
 > When motion and/or mode contains Adaptive Lighting, not defining min_brightness_pct will set minimum brightness to 0 for mode if motionlights contains min_brightness_pct.
 
-* **Mode:** If not using Adaptive Lighting in active mode, Lightwand will check if mode brightness is higher than active brightness if mode is activated during motion. If mode is active when motion is not active: FIXME...
-
 > [!NOTE]
 > There is a difference in logic if the mode is activated when motion is already detected, and the new mode does not have state adaptive. If the mode brightness is higher that current brightness the mode will be activated. This is part of the logic for Lightwand configured without Adaptive Lighting and will not change.
 
@@ -93,6 +91,6 @@ The conditions for setting mode or motion are as follows:
 | Motion `max_brightness_pct` > Mode `max_brightness_pct` | Set motion |
 | Mode `max_brightness_pct` > Motion `max_brightness_pct` | Set mode |
 
-If none of the above triggers, the light will not change
+If none of the above triggers, the light will not change.
 
 It is created a [issue #16](https://github.com/Pythm/ad-Lightwand/issues/16) where you can post any unwanted behaviour when using Adaptive Lighting.
