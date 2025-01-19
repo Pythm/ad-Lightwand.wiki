@@ -24,7 +24,7 @@ The logic has been updated in version 1.3.8.
 
 If max_brightness_pct is not defined with state adaptive the app will set values back to initial startup values as you configured in Adaptive Lighting. In addition to max_brightness_pct you can define min_brightness_pct. The app will not react to min_brightness_pct if not max_brightness_pct is also configured. Typical use case is to differentiate light when motion is detected, and also keep a dimmed down light in rooms that are not occupied, or dim further down with modes activated when TV/media player is turned on.
 
-The normal 'automations' is a list. To include max and min brightness it looks like this:
+The normal 'automations' needs to be an array. To include max and min brightness it looks like this:
 ```yaml
       automations:
       - state: adaptive
@@ -76,7 +76,7 @@ If not 'noMotion' is configured the following logic applies When switching betwe
 > When motion and/or mode contains Adaptive Lighting, not defining min_brightness_pct will set minimum brightness to 0 for mode if motionlights contains min_brightness_pct.
 
 > [!NOTE]
-> There is a difference in logic if the mode is activated when motion is already detected, and the new mode does not have state adaptive. If the mode brightness is higher that current brightness the mode will be activated. This is part of the logic for Lightwand configured without Adaptive Lighting and will not change.
+> There is a difference in logic if the mode is activated when motion is already detected, and the new mode does not have adaptive state. If the mode has a value brightness that is higher than Motion `max_brightness_pct` the mode will be activated. 'max_brightness_pct' is converted to 0-255 before comparing. If not the mode will activate after motion ended.
 
 The conditions for setting mode or motion are as follows:
 
